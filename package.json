@@ -27,14 +27,26 @@
       }
     ],
     "linux": {
-      "target": ["AppImage"],
-      "category": "Utility"
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "syncDesktopName": true
     },
     "mac": {
-      "target": ["dmg"]
+      "target": [
+        "dmg"
+      ]
     },
     "win": {
-      "target": ["nsis"]
-    }
-  }
+      "target": [
+        "nsis"
+      ]
+    },
+    "electronDist": "node_modules/electron/dist",
+    "icon": "assets/icon.png"
+  },
+  "author": "authorlarciss",
+  "license": "MIT",
+  "desktopName": "hellen-desk.desktop"
 }

@@ -2,3 +2,8 @@ node_modules/
 dist/
 runtime-dist/
 *.log
+.npm-cache/
+.npm-logs/
+.cache/
+.electron-cache/
+.electron-builder-cache/

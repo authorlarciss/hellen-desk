@@ -1,5 +1,6 @@
 "use strict";
 
+
 const { app, BrowserWindow, Menu, dialog, shell } = require("electron");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
