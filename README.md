@@ -22,6 +22,13 @@ npm start
 `main.js` сам найдёт `../hellen-runtime/.venv/bin/python`; иначе задай
 `HELLEN_RUNTIME_BIN`.
 
+## Download
+
+MVP pre-release: https://github.com/authorlarciss/hellen-desk/releases/tag/v0.1.0-mvp
+
+AppImage `Hellen-0.1.0.AppImage`, sha256
+`a1950d3eae511e1a7848d6521a00bcb9831a90037f50b386f76e439df4408a89`.
+
 ## Packaging
 
 1. Собрать sidecar в `runtime-dist/hellen-runtime` (PyInstaller/Nuitka,
