@@ -24,10 +24,10 @@ npm start
 
 ## Download
 
-MVP pre-release: https://github.com/authorlarciss/hellen-desk/releases/tag/v0.1.0-mvp
+MVP pre-release: https://github.com/authorlarciss/hellen-desk/releases/tag/v0.1.1-mvp
 
-AppImage `Hellen-0.1.0.AppImage`, sha256
-`a1950d3eae511e1a7848d6521a00bcb9831a90037f50b386f76e439df4408a89`.
+AppImage `Hellen-0.1.1.AppImage`, sha256
+`dfc94ff344b8b1260a5a5d67a544c9aa503ee8a0de08c25e502d9b3c127f639e`.
 
 ## Packaging
 
