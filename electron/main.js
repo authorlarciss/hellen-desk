@@ -1,14 +1,16 @@
 "use strict";
 
 
-const { app, BrowserWindow, Menu, dialog, shell } = require("electron");
+const { app, BrowserWindow, Menu, Tray, dialog, nativeImage, shell } = require("electron");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
 let window = null;
 let runtime = null;
+let tray = null;
 let stopping = false;
+let quitting = false;
 
 function runtimeCommand() {
   if (app.isPackaged) {
@@ -110,6 +112,11 @@ function createWindow() {
     },
   });
   window.once("ready-to-show", () => window.show());
+  window.on("close", (event) => {
+    if (quitting) return;
+    event.preventDefault();
+    window.hide();
+  });
   window.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith("https://") || url.startsWith("http://")) {
       void shell.openExternal(url);
@@ -118,6 +125,33 @@ function createWindow() {
   });
   show("Подключаюсь к локальному рантайму");
   startRuntime();
+}
+
+function showWindow() {
+  if (!window || window.isDestroyed()) return;
+  window.show();
+  window.focus();
+}
+
+function createTray() {
+  const iconPath = path.join(__dirname, "..", "assets", "icon.png");
+  const icon = nativeImage.createFromPath(iconPath);
+  tray = new Tray(icon.resize({ width: 22, height: 22 }));
+  tray.setToolTip("Hellen");
+  tray.setContextMenu(
+    Menu.buildFromTemplate([
+      { label: "Открыть Hellen", click: showWindow },
+      { type: "separator" },
+      {
+        label: "Выход",
+        click: () => {
+          quitting = true;
+          app.quit();
+        },
+      },
+    ]),
+  );
+  tray.on("click", showWindow);
 }
 
 function buildMenu() {
@@ -151,12 +185,16 @@ app.whenReady().then(() => {
   app.setAppUserModelId("dev.hellen.desk");
   buildMenu();
   createWindow();
+  createTray();
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
 });
 
-app.on("before-quit", stopRuntime);
+app.on("before-quit", () => {
+  quitting = true;
+  stopRuntime();
+});
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
 });
