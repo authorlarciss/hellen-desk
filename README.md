@@ -1,11 +1,18 @@
 # hellen-desk
 
-Настольное приложение Hellen. Продукт, не пакет ядра.
+Настольное приложение Hellen. Версия **0.2.0**.
 
-- Electron shell: окно, меню,жизненный цикл sidecar.
-- Python sidecar `hellen-runtime` поднимает агент, Агору и UI на loopback.
-- Пользователь не видит порты, токены и три терминала.
-- Данные — в профиле пользователя, не в репозитории.
+- Electron shell: окно, меню, трей, жизненный цикл sidecar.
+- Один Python sidecar `hellen-runtime`: unified runtime API, UI proxy/статика,
+  archive engine, агент, модели/инструменты и blobs — на loopback.
+- Отдельного archive backend/agora URL у UI больше нет: все `/api/v1/*`
+  обслуживает единый runtime.
+- Пользователь не видит порты, токены и терминалы.
+- Данные — в `$XDG_DATA_HOME/hellen` (по умолчанию
+  `~/.local/share/hellen`), не в репозитории.
+
+Подробности: [`ARCHITECTURE.md`](ARCHITECTURE.md), ручной E2E:
+[`MANUAL_E2E.md`](MANUAL_E2E.md).
 
 ## Dev
 
@@ -20,20 +27,56 @@ npm start
 ```
 
 `main.js` сам найдёт `../hellen-runtime/.venv/bin/python`; иначе задай
-`HELLEN_RUNTIME_BIN`.
+`HELLEN_RUNTIME_BIN`. Для отдельного профиля данных:
+`HELLEN_RUNTIME_DATA_DIR=/tmp/hellen-dev npm start`.
 
-## Download
+## Sidecar и AppImage
 
-MVP pre-release: https://github.com/authorlarciss/hellen-desk/releases/tag/v0.1.1-mvp
+Текущий sidecar собирается из `hellen-runtime` и кладётся в
+`runtime-dist/` (каталог gitignored):
 
-AppImage `Hellen-0.1.1.AppImage`, sha256
-`dfc94ff344b8b1260a5a5d67a544c9aa503ee8a0de08c25e502d9b3c127f639e`.
+```bash
+# 1. Пересобрать PyInstaller-бинарник
+../hellen-runtime/scripts/build-sidecar.sh
 
-## Packaging
+# 2. Упаковать его в ресурсы Electron
+scripts/package-sidecar.sh
 
-1. Собрать sidecar в `runtime-dist/hellen-runtime` (PyInstaller/Nuitka,
-   позже).
-2. `npm run dist` — AppImage (Linux), dmg/nsis.
+# или одной командой
+scripts/package-sidecar.sh --build
 
-Пока это каркас MVP: установщик, keychain, автообновление и трей — следующие
-шаги. См. `hellen-docs/UX.md`, `RUNTIME.md`, ADR-0003.
+# 3. Headless smoke без дисплея
+npm run smoke
+
+# 4. AppImage
+npm run dist
+```
+
+`scripts/smoke-headless.mjs` запускает sidecar с temp data dir, ждёт ready
+JSON, проверяет `/health`, `/api/v1/capabilities` с Bearer/`X-Hellen-Api`
+и UI root, затем гасит процесс и удаляет temp-каталог.
+
+## Конфигурация
+
+Environment для модели (используется runtime):
+
+- `HELLEN_MODEL_URL`, `HELLEN_MODEL_MODEL`, `HELLEN_MODEL_API_KEY`;
+- `HELLEN_MODEL_TIMEOUT`, `HELLEN_MODEL_CONTEXT_WINDOW`,
+  `HELLEN_MODEL_MAX_OUTPUT`, `HELLEN_MODEL_TOKENIZER`;
+- опционально image backend: `HELLEN_IMAGE_URL`, `HELLEN_IMAGE_API_KEY`,
+  `HELLEN_IMAGE_TIMEOUT`.
+
+Часть настроек также сохраняется через UI/API `GET/PUT /api/v1/model-settings`
+и применяется после перезапуска runtime (`restart_required`).
+
+## Ручной E2E
+
+См. [`MANUAL_E2E.md`](MANUAL_E2E.md): model/env, роли, сессия, текст,
+image upload, approval, stream и restart persistence.
+
+## История
+
+MVP pre-release `0.1.1`: https://github.com/authorlarciss/hellen-desk/releases/tag/v0.1.1-mvp
+(AppImage `Hellen-0.1.1.AppImage`, sha256
+`dfc94ff344b8b1260a5a5d67a544c9aa503ee8a0de08c25e502d9b3c127f639e`).
+Текущая ветка — `0.2.0` с unified runtime/UI и новыми панелями.

@@ -1,13 +1,15 @@
 {
   "name": "hellen-desk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Hellen desktop application",
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
     "pack": "electron-builder --dir",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "smoke": "node scripts/smoke-headless.mjs",
+    "sidecar:package": "sh scripts/package-sidecar.sh"
   },
   "devDependencies": {
     "electron": "^38.0.0",

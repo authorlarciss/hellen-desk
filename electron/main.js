@@ -8,23 +8,78 @@ const path = require("node:path");
 
 let window = null;
 let runtime = null;
+let runtimeInfo = null;
 let tray = null;
 let stopping = false;
 let quitting = false;
 
+function dataDirArgs() {
+  const dir = process.env.HELLEN_RUNTIME_DATA_DIR;
+  return dir ? ["--data-dir", dir] : [];
+}
+
+function isPythonExecutable(command) {
+  return /(^|[\\/])python(?:[0-9.]*)?(?:\.exe)?$/.test(path.basename(command));
+}
+
 function runtimeCommand() {
+  const extra = dataDirArgs();
   if (app.isPackaged) {
     const binary = process.platform === "win32" ? "hellen-runtime.exe" : "hellen-runtime";
-    return { command: path.join(process.resourcesPath, "runtime", binary), args: [] };
+    return {
+      command: path.join(process.resourcesPath, "runtime", binary),
+      args: extra,
+    };
   }
   if (process.env.HELLEN_RUNTIME_BIN) {
-    return { command: process.env.HELLEN_RUNTIME_BIN, args: ["-m", "hellen_runtime"] };
+    const command = process.env.HELLEN_RUNTIME_BIN;
+    return {
+      command,
+      args: isPythonExecutable(command) ? ["-m", "hellen_runtime", ...extra] : extra,
+    };
   }
   const dev = path.resolve(__dirname, "..", "..", "hellen-runtime", ".venv", "bin", "python");
   if (fs.existsSync(dev)) {
-    return { command: dev, args: ["-m", "hellen_runtime"] };
+    return { command: dev, args: ["-m", "hellen_runtime", ...extra] };
   }
-  return { command: process.platform === "win32" ? "python" : "python3", args: ["-m", "hellen_runtime"] };
+  return {
+    command: process.platform === "win32" ? "python" : "python3",
+    args: ["-m", "hellen_runtime", ...extra],
+  };
+}
+
+function isLoopbackRuntimeUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "http:") return false;
+    if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") return false;
+    return Boolean(url.port);
+  } catch {
+    return false;
+  }
+}
+
+function handleReadyLine(line) {
+  let ready;
+  try {
+    ready = JSON.parse(line);
+  } catch {
+    return false;
+  }
+  if (!ready || typeof ready !== "object") return false;
+  const url = typeof ready.url === "string" ? ready.url : "";
+  const token = typeof ready.token === "string" ? ready.token.trim() : "";
+  if (!isLoopbackRuntimeUrl(url) || !token) return false;
+  if (
+    typeof ready.api_url === "string" &&
+    ready.api_url &&
+    !isLoopbackRuntimeUrl(ready.api_url)
+  ) {
+    return false;
+  }
+  runtimeInfo = { ...ready, url, token };
+  if (window && !window.isDestroyed()) window.loadURL(url);
+  return true;
 }
 
 function loadingPage(message) {
@@ -59,15 +114,8 @@ function startRuntime() {
     while (index >= 0) {
       const line = buffer.slice(0, index).trim();
       buffer = buffer.slice(index + 1);
-      if (line) {
-        try {
-          const ready = JSON.parse(line);
-          if (typeof ready.url === "string" && ready.url.startsWith("http://127.0.0.1:")) {
-            if (window && !window.isDestroyed()) window.loadURL(ready.url);
-          }
-        } catch {
-          // sidecar may log; keep stdout for the ready line
-        }
+      if (line && !handleReadyLine(line)) {
+        // sidecar may log non-JSON lines; keep stdout for the ready line
       }
       index = buffer.indexOf("\n");
     }
@@ -81,6 +129,7 @@ function startRuntime() {
   });
   runtime.on("exit", (code) => {
     runtime = null;
+    runtimeInfo = null;
     if (!stopping && code !== 0) {
       dialog.showErrorBox("Hellen", `Рантайм завершился с кодом ${code}.`);
       app.quit();
@@ -94,7 +143,18 @@ function stopRuntime() {
     runtime.kill("SIGTERM");
   }
   runtime = null;
+  runtimeInfo = null;
 }
+
+function stopForSignal() {
+  quitting = true;
+  stopRuntime();
+  if (app.isReady()) app.quit();
+  else process.exit(0);
+}
+
+process.on("SIGTERM", stopForSignal);
+process.on("SIGINT", stopForSignal);
 
 function createWindow() {
   window = new BrowserWindow({
