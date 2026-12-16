@@ -152,6 +152,8 @@ async function main() {
     assert.match(uiHtml, /Hellen/);
     assert.match(uiHtml, /archive-panel/);
     assert.match(uiHtml, /agent-panel/);
+    assert.match(uiHtml, /chat-screen/);
+    assert.match(uiHtml, /settings-screen/);
 
     const uiHealth = await fetch(new URL("health", ready.url));
     assert.equal(uiHealth.status, 200, "UI /health status");

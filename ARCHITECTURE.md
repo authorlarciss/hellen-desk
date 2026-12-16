@@ -1,6 +1,6 @@
 # hellen-desk: текущая архитектура
 
-Версия desk: `0.2.0`.
+Версия desk: `0.3.0` (UI `0.3.0`).
 
 ## Поток запуска
 
@@ -33,7 +33,10 @@
 - persistent model settings и blob store.
 
 UI не имеет отдельного archive backend: `hellen-ui` знает только
-`runtime_url`.
+`runtime_url`. UI 0.3.0 — three-mode shell (agent/archive/editor/settings):
+чат с правой панелью параметров, effective session profile (tools,
+capabilities, context_limit, max_depth, workspace_scope, architecture),
+model settings, роли, approvals, вложения и tool image previews.
 
 ## Данные
 
@@ -59,7 +62,10 @@ UI не имеет отдельного archive backend: `hellen-ui` знает 
   `hellen-runtime/dist/hellen-runtime`.
 - `scripts/package-sidecar.sh [--build]` → `runtime-dist/hellen-runtime`
   (gitignored).
-- `npm run dist` → AppImage/Linux (dmg/nsis — цели electron-builder).
+- `npm run dist` → AppImage/Linux (dmg/nsis — цели electron-builder);
+  при read-only `$HOME/.cache` задать
+  `ELECTRON_BUILDER_CACHE=$PWD/.electron-builder-cache`
+  `ELECTRON_CACHE=$PWD/.electron-cache`.
 - `npm run smoke` → headless проверка sidecar без display.
 
 ## Проверки

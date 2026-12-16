@@ -1,6 +1,6 @@
 # hellen-desk
 
-Настольное приложение Hellen. Версия **0.2.0**.
+Настольное приложение Hellen. Версия **0.3.0** (UI 0.3.0, three-mode shell).
 
 - Electron shell: окно, меню, трей, жизненный цикл sidecar.
 - Один Python sidecar `hellen-runtime`: unified runtime API, UI proxy/статика,
@@ -50,7 +50,14 @@ npm run smoke
 
 # 4. AppImage
 npm run dist
+
+# если HOME/кэш read-only (sandbox):
+ELECTRON_BUILDER_CACHE="$PWD/.electron-builder-cache" \
+ELECTRON_CACHE="$PWD/.electron-cache" npm run dist
 ```
+
+Собранный `dist/Hellen-0.3.0.AppImage` содержит текущий sidecar из
+`runtime-dist/hellen-runtime` (проверяется по sha256).
 
 `scripts/smoke-headless.mjs` запускает sidecar с temp data dir, ждёт ready
 JSON, проверяет `/health`, `/api/v1/capabilities` с Bearer/`X-Hellen-Api`
@@ -79,4 +86,5 @@ image upload, approval, stream и restart persistence.
 MVP pre-release `0.1.1`: https://github.com/authorlarciss/hellen-desk/releases/tag/v0.1.1-mvp
 (AppImage `Hellen-0.1.1.AppImage`, sha256
 `dfc94ff344b8b1260a5a5d67a544c9aa503ee8a0de08c25e502d9b3c127f639e`).
-Текущая ветка — `0.2.0` с unified runtime/UI и новыми панелями.
+Текущая ветка — `0.3.0` с unified runtime/UI 0.3.0, three-mode shell
+(agent/archive/editor), профилем сессии в правой панели и model settings.

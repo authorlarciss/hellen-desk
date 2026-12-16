@@ -1,4 +1,4 @@
-# Hellen desk 0.2.0 — ручной E2E checklist
+# Hellen desk 0.3.0 — ручной E2E checklist
 
 Проверять на чистом профиле данных:
 
@@ -29,11 +29,16 @@ export HELLEN_IMAGE_URL="http://127.0.0.1:8081/v1/image"
 - [ ] `curl -s "$api_url/health"` → `{"status":"ok"}` (при необходимости
       возьми `api_url` из ready JSON в логе sidecar).
 - [ ] `curl -s -H "Authorization: Bearer <token>" -H "X-Hellen-Api: 1" "$api_url/api/v1/capabilities"` → 200.
-- [ ] UI root отдаёт панели «Чат» и «Архив».
+- [ ] UI root отдаёт three-mode shell: режимы `agent` (чат), `archive`, `editor` и настройки.
+- [ ] Правая панель «Параметры» показывает «Разговор» и read-only «Профиль сессии»:
+      инструменты, возможности, лимит контекста, глубина субагентов,
+      область workspace, архитектура; badge `effective` или `legacy fallback`.
+- [ ] Для модели в панели видны `Vision` и `Tools модели` из capabilities;
+      для старой сессии без profile показывается fallback по роли, а не пустота.
 
 ## 2. Model/env и model settings
 
-- [ ] В UI `Model settings` виден статус: `configured`, `model`, `provider`,
+- [ ] В режиме «Настройки» в `Model settings` виден статус: `configured`, `model`, `provider`,
       `url_configured`, `api_key_set`, `saved`, `applied`, `restart_required`.
 - [ ] Поле API key пустое; при `api_key_set=true` есть placeholder; можно
       отметить «Очистить API key».
@@ -44,7 +49,7 @@ export HELLEN_IMAGE_URL="http://127.0.0.1:8081/v1/image"
 
 ## 3. Роли
 
-- [ ] Открыть редактор ролей: список ролей, выбор, форма RoleSpec
+- [ ] В режиме «Настройки» открыть редактор ролей: список ролей, выбор, форма RoleSpec
       (`id/model/tools/max_depth/interrupt/budgets/persona/cwd/role_version/extends`).
 - [ ] Создать роль (`POST /api/v1/roles`), затем изменить (`PUT`).
 - [ ] После сохранения dropdown `Роль` обновился; новая роль доступна для сессии.
@@ -99,5 +104,9 @@ export HELLEN_IMAGE_URL="http://127.0.0.1:8081/v1/image"
 
 - [ ] `scripts/package-sidecar.sh --build` собирает `runtime-dist/hellen-runtime`.
 - [ ] `npm run smoke` проходит на собранном sidecar.
-- [ ] `npm run dist` собирает AppImage (если доступен electron-builder cache).
+- [ ] `npm run dist` собирает AppImage `dist/Hellen-0.3.0.AppImage`
+      (при read-only HOME: `ELECTRON_BUILDER_CACHE=$PWD/.electron-builder-cache
+      ELECTRON_CACHE=$PWD/.electron-cache npm run dist`).
+- [ ] Sidecar внутри `dist/linux-unpacked/resources/runtime/hellen-runtime`
+      совпадает по sha256 с `runtime-dist/hellen-runtime`.
 - [ ] `git status` не содержит `dist/` и `runtime-dist/` (они gitignored).
