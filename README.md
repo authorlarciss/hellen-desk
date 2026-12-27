@@ -89,3 +89,11 @@ MVP pre-release `0.1.1`: https://github.com/authorlarciss/hellen-desk/releases/t
 Текущая ветка — `0.4.0` с unified runtime/UI 0.4.0: multi-agent participants,
 durable inbox, tool contract hardening, MCP/LSP/shell/browser/desktop tools,
 compaction/dyn summaries, shell jobs, approvals и model settings.
+
+
+## 0.4.0
+
+- AppImage: `dist/Hellen-0.4.0.AppImage`
+- sha256: `647c2228108f861daa0be3b65be7dcd2bad42e422b02967810000d1aec15b845`
+- sidecar: `runtime-dist/hellen-runtime` sha256 `75d0ff21206887b079822691ed5d03316d90a85e496927202d7da76a828fc6ae`
+- headless smoke: `capabilities=30`.
