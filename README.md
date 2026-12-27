@@ -1,6 +1,6 @@
 # hellen-desk
 
-Настольное приложение Hellen. Версия **0.4.1** (UI 0.4.0, unified runtime, multi-agent shell).
+Настольное приложение Hellen. Версия **0.4.2** (UI 0.4.0, unified runtime, multi-agent shell).
 
 - Electron shell: окно, меню, трей, жизненный цикл sidecar.
 - Один Python sidecar `hellen-runtime`: unified runtime API, UI proxy/статика,
@@ -56,7 +56,7 @@ ELECTRON_BUILDER_CACHE="$PWD/.electron-builder-cache" \
 ELECTRON_CACHE="$PWD/.electron-cache" npm run dist
 ```
 
-Собранный `dist/Hellen-0.4.1.AppImage` содержит текущий sidecar из
+Собранный `dist/Hellen-0.4.2.AppImage` содержит текущий sidecar из
 `runtime-dist/hellen-runtime` (проверяется по sha256).
 
 `scripts/smoke-headless.mjs` запускает sidecar с temp data dir, ждёт ready
@@ -86,7 +86,7 @@ image upload, approval, stream и restart persistence.
 MVP pre-release `0.1.1`: https://github.com/authorlarciss/hellen-desk/releases/tag/v0.1.1-mvp
 (AppImage `Hellen-0.1.1.AppImage`, sha256
 `dfc94ff344b8b1260a5a5d67a544c9aa503ee8a0de08c25e502d9b3c127f639e`).
-Текущая ветка — `0.4.1` с unified runtime/UI 0.4.0: multi-agent participants,
+Текущая ветка — `0.4.2` с unified runtime/UI 0.4.0: multi-agent participants,
 durable inbox, tool contract hardening, MCP/LSP/shell/browser/desktop tools,
 compaction/dyn summaries, shell jobs, approvals и model settings.
 
@@ -101,7 +101,7 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 
 ## 0.4.1
 
-- AppImage: `dist/Hellen-0.4.1.AppImage`
+- AppImage: `dist/Hellen-0.4.2.AppImage`
 - sha256: `26dd15ed7a1d768c02441c5313cbbb16c1dd2fbf0710ecb1837c3d09310a444b`
 - sidecar sha256: `594dedf4b8dd3c5b5eaf0084db089c7202cb06a632d216e0f39f682764218079`
 - additive schema migration for existing `data_dir` (`step_kind` etc).
