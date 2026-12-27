@@ -97,3 +97,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `647c2228108f861daa0be3b65be7dcd2bad42e422b02967810000d1aec15b845`
 - sidecar: `runtime-dist/hellen-runtime` sha256 `75d0ff21206887b079822691ed5d03316d90a85e496927202d7da76a828fc6ae`
 - headless smoke: `capabilities=30`.
+
+
+## 0.4.1
+
+- AppImage: `dist/Hellen-0.4.1.AppImage`
+- sha256: `26dd15ed7a1d768c02441c5313cbbb16c1dd2fbf0710ecb1837c3d09310a444b`
+- sidecar sha256: `594dedf4b8dd3c5b5eaf0084db089c7202cb06a632d216e0f39f682764218079`
+- additive schema migration for existing `data_dir` (`step_kind` etc).
