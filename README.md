@@ -105,3 +105,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `26dd15ed7a1d768c02441c5313cbbb16c1dd2fbf0710ecb1837c3d09310a444b`
 - sidecar sha256: `594dedf4b8dd3c5b5eaf0084db089c7202cb06a632d216e0f39f682764218079`
 - additive schema migration for existing `data_dir` (`step_kind` etc).
+
+
+## 0.4.2
+
+- AppImage: `dist/Hellen-0.4.2.AppImage`
+- sha256: `9f3a8e5fce1d0c888e58ab6c43670e55fdfbfd203bc78e6d8ff8410bfc896a07`
+- sidecar sha256: `694f97bbc4baedd8dca3d26717cb25083a1a37cf17c40d05e2e15ad999435534`
+- X11 screenshot ffmpeg fallback; opt-in X11 smoke default skipped.
