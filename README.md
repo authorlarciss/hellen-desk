@@ -1,6 +1,6 @@
 # hellen-desk
 
-Настольное приложение Hellen. Версия **0.4.9** (UI 0.4.0, unified runtime, multi-agent shell).
+Настольное приложение Hellen. Версия **0.4.10** (UI 0.4.0, unified runtime, multi-agent shell).
 
 - Electron shell: окно, меню, трей, жизненный цикл sidecar.
 - Один Python sidecar `hellen-runtime`: unified runtime API, UI proxy/статика,
@@ -56,7 +56,7 @@ ELECTRON_BUILDER_CACHE="$PWD/.electron-builder-cache" \
 ELECTRON_CACHE="$PWD/.electron-cache" npm run dist
 ```
 
-Собранный `dist/Hellen-0.4.9.AppImage` содержит текущий sidecar из
+Собранный `dist/Hellen-0.4.10.AppImage` содержит текущий sidecar из
 `runtime-dist/hellen-runtime` (проверяется по sha256).
 
 `scripts/smoke-headless.mjs` запускает sidecar с temp data dir, ждёт ready
@@ -86,7 +86,7 @@ image upload, approval, stream и restart persistence.
 MVP pre-release `0.1.1`: https://github.com/authorlarciss/hellen-desk/releases/tag/v0.1.1-mvp
 (AppImage `Hellen-0.1.1.AppImage`, sha256
 `dfc94ff344b8b1260a5a5d67a544c9aa503ee8a0de08c25e502d9b3c127f639e`).
-Текущая ветка — `0.4.9` с unified runtime/UI 0.4.0: multi-agent participants,
+Текущая ветка — `0.4.10` с unified runtime/UI 0.4.0: multi-agent participants,
 durable inbox, tool contract hardening, MCP/LSP/shell/browser/desktop tools,
 compaction/dyn summaries, shell jobs, approvals и model settings.
 
@@ -101,7 +101,7 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 
 ## 0.4.1
 
-- AppImage: `dist/Hellen-0.4.9.AppImage`
+- AppImage: `dist/Hellen-0.4.10.AppImage`
 - sha256: `26dd15ed7a1d768c02441c5313cbbb16c1dd2fbf0710ecb1837c3d09310a444b`
 - sidecar sha256: `594dedf4b8dd3c5b5eaf0084db089c7202cb06a632d216e0f39f682764218079`
 - additive schema migration for existing `data_dir` (`step_kind` etc).
@@ -109,7 +109,7 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 
 ## 0.4.2
 
-- AppImage: `dist/Hellen-0.4.9.AppImage`
+- AppImage: `dist/Hellen-0.4.10.AppImage`
 - sha256: `9f3a8e5fce1d0c888e58ab6c43670e55fdfbfd203bc78e6d8ff8410bfc896a07`
 - sidecar sha256: `694f97bbc4baedd8dca3d26717cb25083a1a37cf17c40d05e2e15ad999435534`
 - X11 screenshot ffmpeg fallback; opt-in X11 smoke default skipped.
@@ -117,7 +117,7 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 
 ## 0.4.3
 
-- AppImage: `dist/Hellen-0.4.9.AppImage`
+- AppImage: `dist/Hellen-0.4.10.AppImage`
 - sha256: `717a84c38a178d30a9255fe04db9ae4c064331f68308bd0608beb9b4620e99e6`
 - sidecar sha256: `d810c2b10ca37f1e11b53fb7a98971da341a228ef1075cbd48233baca04773c3`
 - shell sandbox modes/rlimits, runtime shell controls.
@@ -125,7 +125,7 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 
 ## 0.4.4
 
-- AppImage: `dist/Hellen-0.4.9.AppImage`
+- AppImage: `dist/Hellen-0.4.10.AppImage`
 - sha256: `e787c9c3ad2aaf7e8aa64ef971c7473c4f707b5c6f152181ad725fb433cce38a`
 - sidecar sha256: `0639d6a076a47fd59942449acec5e5e6badc036d23887a6bdb2dcb135cd0b1c1`
 - notes/private memory UI/API; capabilities=32.
@@ -133,7 +133,7 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 
 ## 0.4.5
 
-- AppImage: `dist/Hellen-0.4.9.AppImage`
+- AppImage: `dist/Hellen-0.4.10.AppImage`
 - sha256: `f0dca92c0020ce6c1c6d3a9d998eb2c2a4c26327cf7ee5f1bd78fcf1e44d0075`
 - sidecar sha256: `0c4ed4c85dd62a96672b21471f7c0bf5f84d2480d8d14078611f1b00b5e453ea`
 - seccomp BPF, shell modes/rlimits, private memory notes runtime/UI; capabilities=32.
@@ -141,7 +141,7 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 
 ## 0.4.6
 
-- AppImage: `dist/Hellen-0.4.9.AppImage`
+- AppImage: `dist/Hellen-0.4.10.AppImage`
 - sha256: `453818b9970aeb77fc5451225fe46d826c1551625be3f4aa71df65cbb0114f12`
 - sidecar sha256: `b27d0ade0fc785a3b4f840fdc597b0e402b752e72913786f68b7f72ab34287d5`
 - MCP HTTP SSE server-initiated requests; capabilities=32.
@@ -149,7 +149,7 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 
 ## 0.4.7
 
-- AppImage: `dist/Hellen-0.4.9.AppImage`
+- AppImage: `dist/Hellen-0.4.10.AppImage`
 - sha256: `c0c5f0d047f9fba2ef54e727fc2675c8bac65e2d013266ec1d8518ffc3a3403c`
 - sidecar sha256: `d23c7dbc01e1f511a6a153c988dc068b80bff1c073e244e441aa0ce5a5313457`
 - UI 0.4.2: right params panel in all modes; browser pinning proxy; notes owner hardening.
@@ -157,7 +157,7 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 
 ## 0.4.8
 
-- AppImage: `dist/Hellen-0.4.9.AppImage`
+- AppImage: `dist/Hellen-0.4.10.AppImage`
 - sha256: `cc950bd0988b454e929178d9ef1ecc184407571c33bce687264a5aa605bf0055`
 - sidecar sha256: `cf4393620e2766a8550670c6a4001495f276ba6633c5311d2ce30c0170c58a47`
 - archive catalog cards API/UI; capabilities=33.
@@ -165,7 +165,7 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 
 ## 0.4.9
 
-- AppImage: `dist/Hellen-0.4.9.AppImage`
+- AppImage: `dist/Hellen-0.4.10.AppImage`
 - sha256: `71de7a7ca46b448e4151f857262b805ded8b00bfcd065aa7b3187d2744590d7e`
 - sidecar sha256: `8979e9fb70a4cfc6e8fd36e7e2c3ba831bae7700af8c6f31390aa4ccea41a8e6`
 - archive catalog SSE events; capabilities=33.
