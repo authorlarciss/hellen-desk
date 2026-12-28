@@ -153,3 +153,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `c0c5f0d047f9fba2ef54e727fc2675c8bac65e2d013266ec1d8518ffc3a3403c`
 - sidecar sha256: `d23c7dbc01e1f511a6a153c988dc068b80bff1c073e244e441aa0ce5a5313457`
 - UI 0.4.2: right params panel in all modes; browser pinning proxy; notes owner hardening.
+
+
+## 0.4.8
+
+- AppImage: `dist/Hellen-0.4.8.AppImage`
+- sha256: `cc950bd0988b454e929178d9ef1ecc184407571c33bce687264a5aa605bf0055`
+- sidecar sha256: `cf4393620e2766a8550670c6a4001495f276ba6633c5311d2ce30c0170c58a47`
+- archive catalog cards API/UI; capabilities=33.
