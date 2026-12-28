@@ -169,3 +169,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `71de7a7ca46b448e4151f857262b805ded8b00bfcd065aa7b3187d2744590d7e`
 - sidecar sha256: `8979e9fb70a4cfc6e8fd36e7e2c3ba831bae7700af8c6f31390aa4ccea41a8e6`
 - archive catalog SSE events; capabilities=33.
+
+
+## 0.4.10
+
+- AppImage: `dist/Hellen-0.4.10.AppImage`
+- sha256: `d7fd81e5e07803c39881ee2f3691034a2e616e0b6b23c1c3e4e592dcf5bda952`
+- sidecar sha256: `5486fac12824dc75fed30362970dfcf849d8ec13ee2538247be138e7be45c76b`
+- runtime session/catalog archive scope fix; capabilities=33.
