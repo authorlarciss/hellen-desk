@@ -129,3 +129,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `e787c9c3ad2aaf7e8aa64ef971c7473c4f707b5c6f152181ad725fb433cce38a`
 - sidecar sha256: `0639d6a076a47fd59942449acec5e5e6badc036d23887a6bdb2dcb135cd0b1c1`
 - notes/private memory UI/API; capabilities=32.
+
+
+## 0.4.5
+
+- AppImage: `dist/Hellen-0.4.5.AppImage`
+- sha256: `f0dca92c0020ce6c1c6d3a9d998eb2c2a4c26327cf7ee5f1bd78fcf1e44d0075`
+- sidecar sha256: `0c4ed4c85dd62a96672b21471f7c0bf5f84d2480d8d14078611f1b00b5e453ea`
+- seccomp BPF, shell modes/rlimits, private memory notes runtime/UI; capabilities=32.
