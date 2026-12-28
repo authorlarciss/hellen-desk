@@ -137,3 +137,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `f0dca92c0020ce6c1c6d3a9d998eb2c2a4c26327cf7ee5f1bd78fcf1e44d0075`
 - sidecar sha256: `0c4ed4c85dd62a96672b21471f7c0bf5f84d2480d8d14078611f1b00b5e453ea`
 - seccomp BPF, shell modes/rlimits, private memory notes runtime/UI; capabilities=32.
+
+
+## 0.4.6
+
+- AppImage: `dist/Hellen-0.4.6.AppImage`
+- sha256: `453818b9970aeb77fc5451225fe46d826c1551625be3f4aa71df65cbb0114f12`
+- sidecar sha256: `b27d0ade0fc785a3b4f840fdc597b0e402b752e72913786f68b7f72ab34287d5`
+- MCP HTTP SSE server-initiated requests; capabilities=32.
