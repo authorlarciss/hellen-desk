@@ -417,3 +417,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `498dcf26841e0a07295dc3fcea1f8401efd134ee0d865c74bcc3d764cdc66e50`
 - sidecar sha256: `c3de0d487a97b46fff7fbec7d09c8cd17e268d0f348a0658e77cbc8a2931877c`
 - cross-archive graph API/UI; capabilities=41.
+
+
+## 0.4.41
+
+- AppImage: `dist/Hellen-0.4.41.AppImage`
+- sha256: `924c108309cea59cd480b0fe7c812be72c939b902b920e7da34930f74517e509`
+- sidecar sha256: `bcd0a656036987436983dd6abd1a2ccbe767f8ed58cddce3d8c2d041eb8cde32`
+- batch tombstone GC; capabilities=41.
