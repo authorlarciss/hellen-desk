@@ -361,3 +361,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `eabf7f6aaf085ee8d5e0d09646c412add65ed6ff7ecb4e391180e972eb74932e`
 - sidecar sha256: `9b4aa1b72f99f3127af1f5520534163a515b6e7d2b3d315347c7bad3ce05029e`
 - vector index rebuild endpoint; capabilities=41.
+
+
+## 0.4.34
+
+- AppImage: `dist/Hellen-0.4.34.AppImage`
+- sha256: `5a670084159ffbb45c29061c6be3936346b888dfc3955d7adbb5ee691d5c49ba`
+- sidecar sha256: `b151b8750b1630015a615b9c43ddf7fd993c38798d509b13fe3ec6360facbca3`
+- tombstone purge/GC; capabilities=41.
