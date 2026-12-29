@@ -110,3 +110,37 @@ export HELLEN_IMAGE_URL="http://127.0.0.1:8081/v1/image"
 - [ ] Sidecar внутри `dist/linux-unpacked/resources/runtime/hellen-runtime`
       совпадает по sha256 с `runtime-dist/hellen-runtime`.
 - [ ] `git status` не содержит `dist/` и `runtime-dist/` (они gitignored).
+
+
+## 10. Archive catalog и объекты
+
+- [ ] Archive mode показывает каталог карточек: title/type/status/owner/tags/favorite/object_count/storage_bytes/updated_at.
+- [ ] Фильтры owner/status/favorite/title, сортировка и pagination работают; счётчик total корректен.
+- [ ] Выбор карточки → объекты выбранного архива (`/archives/{id}/entities`), scope-pill `архив: <id>`.
+- [ ] Снятие выбора возвращает обычный список `/api/v1/entities`.
+- [ ] `include deleted` показывает tombstones; active entity можно Delete, deleted — Restore.
+- [ ] Delete с входящими ссылками показывает `409 reference_in_use`; после удаления ссылки purge доступен только для tombstone.
+- [ ] Stats → «Пересчитать stats» обновляет object_count/storage_bytes; `archive_empty` показывается сообщением.
+- [ ] Export скачивает `{archive_id}.hellen-archive.json`; Import с target создаёт карточку и выбирает импортированный архив.
+- [ ] Graph block показывает parents/children, canonical refs, клик открывает entity (включая cross-archive).
+
+## 11. Editor workspace
+
+- [ ] Editor mode показывает сессию, file list, навигацию по папкам и symlink `readable=false`.
+- [ ] Открытие UTF-8 файла показывает content/path/size/sha256; binary/oversize дают 415/413.
+- [ ] Редактирование включает dirty/unsaved; Save (Ctrl/Cmd+S) отправляет `expected_sha256` и сбрасывает dirty.
+- [ ] Конфликт `409 sha256_conflict` показывает сообщение и перечитывает файл с диска.
+- [ ] New file создаёт пустой файл, открывает его и сохраняет content.
+- [ ] Rename file/dir работает; Delete file работает; 409 `destination_exists` показывается.
+
+## 12. Notes/private memory
+
+- [ ] Notes panel показывает shared/participant notes; owner filter и active_only работают.
+- [ ] Create/edit/revise note; SSE `session.note.*` обновляет список.
+- [ ] Private notes другого participant не видны; `owner=participant:<id>` требует active agent.
+
+## 13. Текущие ограничения ручной проверки
+
+- Browser automation: 17 Firefox E2E через geckodriver (Firefox 160 + geckodriver 0.37.1); real download не проверяется.
+- Vector index live write-through: после добавления embeddings нужен `POST /api/v1/vector-index/rebuild` или restart.
+- Multi-agent parallel per-participant leases, Landlock, MCP HTTP/2, desktop macOS/Windows, shell PTY/stdin — ещё не реализованы.
