@@ -217,3 +217,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `539d7a9515dfe340af20090907ff68aaf7b8edf40defdbb46be109bbc1440652`
 - sidecar sha256: `ab0b6cc400a78816e4b9d1733a24de09a9f9ebbe2267f6224f3d9868b3e2f30b`
 - reference policies/cross-archive refs/core.parent DAG/restore; capabilities=34.
+
+
+## 0.4.16
+
+- AppImage: `dist/Hellen-0.4.16.AppImage`
+- sha256: `65d2d3d4db465ba504566fbf63a8e14a59fe975318be6efadcbabba8f84fbd4f`
+- sidecar sha256: `e6146ab4f8bd48c96915701de83b13c2580fb9d0b4f691cbea2f05e42ed9173b`
+- similarity endpoint; entity restore endpoint; capabilities=35.
