@@ -433,3 +433,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `dd8a7adf34662d7ca6d890a46e4121418b6936ed415e8571e4fb8211b0a7f93f`
 - sidecar sha256: `1c519e29cccfdf480f881800bb9c1efbb9c15cb1e7ef6832de13610cc31527c1`
 - cross-archive query UI; browser pinning hardening; capabilities=41.
+
+
+## 0.4.43
+
+- AppImage: `dist/Hellen-0.4.43.AppImage`
+- sha256: `369f0d59de8c26a6fe3cd8dba99d054717c5ff03ab95cb64181fcba815bd2dbb`
+- sidecar sha256: `ca6c478acf80971a1d9e3d3df25bc03b7a0fb7977377d5856123f5d070bfe5e2`
+- E2E readiness marker; capabilities=41.
