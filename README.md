@@ -401,3 +401,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `4f43267131f96388089df67070c2e36ff025b0f7060ba0efe1f1b15873d3c95a`
 - sidecar sha256: `84f7f8a06ada43f199eed7116e3a69f6b00fb8931866b5b9a9116b768081bd02`
 - artifact GC API; capabilities=41.
+
+
+## 0.4.39
+
+- AppImage: `dist/Hellen-0.4.39.AppImage`
+- sha256: `cc7e1b82df83d135a4e6fdd4709a9ed926cbec77a069f1b8b079081c108106d0`
+- sidecar sha256: `2714daa9003ec690b45ca9ef806389e896cd042c5fbcc9c8075f107e793a4aa2`
+- entity sorting; 15 Firefox E2E; capabilities=41.
