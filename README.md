@@ -233,3 +233,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `368e51ddfa08dba0c5578fe59aad4da5c49d7cde0c5422eb27f3b61a34956fd1`
 - sidecar sha256: `b9236ad20048f152cb60054a235a0f1db2347161df6c9212a8ff69ebeb488559`
 - restore deleted entities UI; capabilities=35.
+
+
+## 0.4.18
+
+- AppImage: `dist/Hellen-0.4.18.AppImage`
+- sha256: `d1a2d07cef92faa40b4b23d8ce9cfc462b14f81cf4f95e2d25531bc6507071cf`
+- sidecar sha256: `18653045746783d3b6ddd999323167a164ae8df5c393d874ca1e864a02b7efac`
+- delete archive-scoped entities UI; capabilities=35.
