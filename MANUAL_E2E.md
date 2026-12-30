@@ -1,4 +1,4 @@
-# Hellen desk 0.4.46 — ручной E2E checklist
+# Hellen desk 0.4.47 — ручной E2E checklist
 
 Проверять на чистом профиле данных:
 
@@ -104,7 +104,7 @@ export HELLEN_IMAGE_URL="http://127.0.0.1:8081/v1/image"
 
 - [ ] `scripts/package-sidecar.sh --build` собирает `runtime-dist/hellen-runtime`.
 - [ ] `npm run smoke` проходит на собранном sidecar.
-- [ ] `npm run dist` собирает AppImage `dist/Hellen-0.4.46.AppImage`
+- [ ] `npm run dist` собирает AppImage `dist/Hellen-0.4.47.AppImage`
       (при read-only HOME: `ELECTRON_BUILDER_CACHE=$PWD/.electron-builder-cache
       ELECTRON_CACHE=$PWD/.electron-cache npm run dist`).
 - [ ] Sidecar внутри `dist/linux-unpacked/resources/runtime/hellen-runtime`
