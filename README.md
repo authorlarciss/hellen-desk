@@ -489,3 +489,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `3eb6026ec40a6eaacf7ba267d0e60c86c0586287c00ff0fc6e12d694ec575bd7`
 - sidecar sha256: `e1a9ada821f81830254c8d3fdcf8f2bdf1f58d8bd6fd52fb2eb86641d5ebe994`
 - Landlock write-only shell layer; capabilities=41.
+
+
+## 0.4.50
+
+- AppImage: `dist/Hellen-0.4.50.AppImage`
+- sha256: `6a544a22af4445c9103dbe6163d4e70e622bae3428e09b6b1d3b28cb7966b50c`
+- sidecar sha256: `25e0e4332cc4cec627ac9c88441293a4114225838b7dccc21fd980d6a02ba813`
+- shell.job_start initial stdin; capabilities=41.
