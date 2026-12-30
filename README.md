@@ -513,3 +513,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `eda680068e5a62cf4e2d7b39d7e497fc9c8d30e4aa8ac9caa5a5c5601d4569db`
 - sidecar sha256: `558f796427bd695a0ce7bd022d3b5b7b916587862cebcecc05f96375887ee2ad`
 - text search tombstone/stale filtering; provider_id; capabilities=41.
+
+
+## 0.4.53
+
+- AppImage: `dist/Hellen-0.4.53.AppImage`
+- sha256: `abfbcc03ccc6aa8adc28df09af1f06d3aa5d1c5c9e0d7b56a273140aaa285d39`
+- sidecar sha256: `219759374635200329c70abc75977ca71e989338b5d0929f827991b649a135f7`
+- hybrid FTS+vector search; capabilities=41.
