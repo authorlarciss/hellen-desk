@@ -585,3 +585,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `4a733a45f5ad9a01719751383b93e1bedfa2e43894eaf3dd30ee4b9c8f3d3921`
 - sidecar sha256: `d851fbc6647f8dae00c97570e944440b83553bb5cf87edfa5f939567d8e826ac`
 - optional HNSW runtime backend; capabilities=41.
+
+
+## 0.4.62
+
+- AppImage: `dist/Hellen-0.4.62.AppImage`
+- sha256: `ef3d9363f0e39bb8f7b5c73837eda82ad62ee0fe263ef3a25862a9d03dcbda10`
+- sidecar sha256: `df828c57934b4db45df3ae665c11bd285866c289f0839b809aacbd5f67b5c0c3`
+- HNSW numpy fix + bundled hnswlib/numpy; capabilities=41.
