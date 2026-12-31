@@ -144,3 +144,23 @@ export HELLEN_IMAGE_URL="http://127.0.0.1:8081/v1/image"
 - Browser automation: 17 Firefox E2E через geckodriver (Firefox 160 + geckodriver 0.37.1); real download не проверяется.
 - Vector index live write-through: после добавления embeddings нужен `POST /api/v1/vector-index/rebuild` или restart.
 - Multi-agent parallel per-participant leases, Landlock, MCP HTTP/2, desktop macOS/Windows, shell PTY/stdin — ещё не реализованы.
+
+
+## 14. Text/vector/hybrid search и embeddings
+
+- [ ] `text_index_path` задан (`HELLEN_TEXT_INDEX_PATH`) и после `POST /api/v1/text-index/rebuild` поиск `POST /api/v1/archives/{id}/search/text` возвращает BM25 hits.
+- [ ] Trigram mode находит substring/кириллицу; snippet содержит `<mark>`.
+- [ ] Tombstoned entity не возвращается из text search даже при stale index entry; dedup один hit на entity.
+- [ ] `vector_index_path` задан; `POST .../entities/{id}/embed` создаёт embedding, `indexed=true`; `/similar` (vector/entity) работает без rebuild.
+- [ ] HTTP/local embedding provider настроен через env; `/embed` использует его; api_key не появляется в capabilities/ready/логах.
+- [ ] `POST /api/v1/archives/{id}/search/hybrid` с text query и vector/entity возвращает `sources=["text","vector"]` и RRF score.
+- [ ] Disabled text/vector index дают понятный 409; tombtones не попадают в hybrid.
+- [ ] `vector_index` rebuild и `text_index` rebuild обновляют metadata/capabilities.
+
+## 15. Текущие ограничения поиска/embeddings
+
+- Hash provider — детерминированный non-semantic fallback, не для качества.
+- Real local `sentence_transformers` provider требует установленного optional пакета/весов; в текущем окружении skipped.
+- ANN/HNSW ещё не реализован: exact `SqliteVectorIndex` full scan.
+- Embeddings и text indexes rebuild/live ограничены: text index требует rebuild; vector index live обновляется при `/embed`, внешние записи — rebuild/restart.
+- Hybrid RRF scores — weighted contributions, не raw BM25/cosine.
