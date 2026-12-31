@@ -601,3 +601,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `3110f140e000950a8a018dc122c8b2b174570ad062e1408c7193f0b35d654ddf`
 - sidecar sha256: `d22d2ba6c8ff2e3f2f1dea40fd0adbc05480a087839994430ead950935730b35`
 - PTY geometry/raw metadata; capabilities=41.
+
+
+## 0.4.64
+
+- AppImage: `dist/Hellen-0.4.64.AppImage`
+- sha256: `6a84952f9454d8db28418911a4a40ecf564defb5784371991adf078fab565bb5`
+- sidecar sha256: `03f7de92e05116dc8296b50d086506ae08d974f7ede8e3469ecb76339afcdecd`
+- HNSW runtime tuning; capabilities=41.
