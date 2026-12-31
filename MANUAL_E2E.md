@@ -164,3 +164,29 @@ export HELLEN_IMAGE_URL="http://127.0.0.1:8081/v1/image"
 - ANN/HNSW ещё не реализован: exact `SqliteVectorIndex` full scan.
 - Embeddings и text indexes rebuild/live ограничены: text index требует rebuild; vector index live обновляется при `/embed`, внешние записи — rebuild/restart.
 - Hybrid RRF scores — weighted contributions, не raw BM25/cosine.
+
+
+## 16. Shell jobs: stdin, PTY, metadata
+
+- [ ] `shell.exec` без `pty` работает как раньше; `pty=true` показывает `test -t 1 && echo tty` как tty; без pty — no-tty.
+- [ ] `shell.exec` `pty_rows=24`, `pty_cols=80` даёт `stty size` → `24 80`; `pty_raw=true` включает raw termios (проверить `stty -a`: `-icanon`/`-echo`).
+- [ ] `shell.job_start` с `interactive_stdin=true` принимает `shell.job_input` (data/eof) и `cat` возвращает отправленный текст; после EOF job completed.
+- [ ] HTTP `POST /api/v1/sessions/{id}/shell-jobs/{job_id}/input` с `data`/`eof` работает и не эхает stdin в response.
+- [ ] PTY job: `job_start pty=true` + `shell.job_input`; вывод может содержать `\r\n`/эхо; timeout/kill освобождают stdin.
+- [ ] При отсутствии util-linux `script` PTY деградирует в non-PTY с warning/metadata `pty_degraded=true`, job не падает.
+- [ ] Landlock+PTY: запись в workspace разрешена, вне workspace запрещена; `/dev/null`/`/dev/pts` разрешены только для PTY.
+
+## 17. HNSW backend
+
+- [ ] `HELLEN_HNSW_INDEX_PATH=/path/to/dir` (или `--hnsw-index`) запускает HNSW backend; capabilities/metadata `backend="hnsw"`, `path` directory.
+- [ ] `HNSW_M/EF_CONSTRUCTION/EF_SEARCH/EXACT_SCAN_THRESHOLD` меняют metadata/tuning; `hnsw_exact_scan_threshold=0` допустим.
+- [ ] `vector_index_path` и `hnsw_index_path` одновременно → fail-fast.
+- [ ] `/embed` live upsert и `/vector-index/rebuild` работают с HNSW; `/similar` entity/vector mode находит соседей.
+- [ ] HNSW directory сохраняется между restart; при отсутствии `hnswlib` startup fail-fast (в поставке hnswlib/numpy включены).
+- [ ] Tuning передаётся при reopen заново — directory metadata tuning не хранит.
+
+## 18. Оставшиеся ограничения
+
+- Нет dynamic PTY resize/termios API (есть только initial rows/cols/raw).
+- MCP HTTP/2 не реализован; desktop macOS/Windows providers отсутствуют.
+- final manual E2E ещё не проведён пользователем; real sentence_transformers weights/package smoke opt-in.
