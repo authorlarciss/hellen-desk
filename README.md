@@ -529,3 +529,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `064c44fe279ea2dab5fc18e524754549eb1964c5f9798c449f14a59a60fca90a`
 - sidecar sha256: `1b97843e4ae3bf4642d6edc0cfef0bbc542e0204b5a972380a3215dfd53c307f`
 - entity embedding generation; capabilities=41.
+
+
+## 0.4.55
+
+- AppImage: `dist/Hellen-0.4.55.AppImage`
+- sha256: `a7df9c91139406b795ef564476131f1256a469241ff82cd2aa7ee2b611c41a01`
+- sidecar sha256: `07e27ce3f4b3e50ba97b01b33282f989a6d8a8cbecf0cc2a3665b9b28ca7cce1`
+- HTTP embedding provider runtime; capabilities=41.
