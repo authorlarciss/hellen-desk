@@ -553,3 +553,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `e8fb063cb004e197518c83020857e12b4f2e2cfddb76ee64a939df7bb6a2b37e`
 - sidecar sha256: `521f39e7d936d436e85502257447e180f249e25b9813d6e6505a14b6054f2320`
 - interactive shell job stdin; capabilities=41.
+
+
+## 0.4.58
+
+- AppImage: `dist/Hellen-0.4.58.AppImage`
+- sha256: `46a701cb84d2b4fba381759a2425d0962ea441c63ccb54dc22f5cf538c8e6415`
+- sidecar sha256: `48e3d2f6e9e8a264aa277e5fdaa2cd06acdcd797e2e413d0d6fb3b7ab84ba321`
+- basic PTY shell jobs; capabilities=41.
