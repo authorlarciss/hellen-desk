@@ -1,6 +1,6 @@
 {
   "name": "hellen-desk",
-  "version": "0.4.79",
+  "version": "0.4.80",
   "private": true,
   "description": "Hellen desktop application",
   "main": "electron/main.js",
