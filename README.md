@@ -745,3 +745,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `a6aaa728439171c93a8f497e821ef9191f140c6c6e7af66ad43760e0952b6e27`
 - sidecar sha256: `ec997ae523022f718fba2fe0be6857ac9158dc53d17b09d8a62f863bece1b6f6`
 - hellen.media plugin wired; capabilities=42.
+
+
+## 0.4.82
+
+- AppImage: `dist/Hellen-0.4.82.AppImage`
+- sha256: `bfce7b2274aa57a1169db445deb1650c4616d3f2098f3f6c7685f75d41cc1aea`
+- sidecar sha256: `f13555f888a76fd82ec095dc65c821b99e21e7038f2206f98a6c2f51bde369da` (см. фактический)
+- media probe/thumbnails; capabilities=42.
