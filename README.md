@@ -649,3 +649,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `41bfae5c893586d7f84df3f84765450379e9056886154bde41819a632fd38d18`
 - sidecar sha256: `c166705cc5852545929b668f4f2ad17f51574552378f4bd5dc30cd980e529e2e`
 - MCP HTTP/2 pool tuning; capabilities=41.
+
+
+## 0.4.70
+
+- AppImage: `dist/Hellen-0.4.70.AppImage`
+- sha256: `a7661e0c38e75664053ec858964dae66cdd86f9cf38e4bd5b63cdf48facf7ef2`
+- sidecar sha256: `6dc554d97427e4043d99ffa66a6f3246d91edf545633cedae9bbac6a7ff857de`
+- ONNX embedding runtime config; capabilities=41.
