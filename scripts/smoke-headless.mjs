@@ -158,6 +158,38 @@ async function main() {
     const uiHealth = await fetch(new URL("health", ready.url));
     assert.equal(uiHealth.status, 200, "UI /health status");
 
+    const apiHeaders = {
+      Authorization: `Bearer ${ready.token}`,
+      "X-Hellen-Api": "1",
+      "Content-Type": "application/json",
+    };
+    const sessionResponse = await fetch(`${ready.api_url}/api/v1/sessions`, {
+      method: "POST",
+      headers: apiHeaders,
+      body: JSON.stringify({ role: "role-assistant", cwd: dataDir }),
+    });
+    assert.ok([200, 201].includes(sessionResponse.status), "session create status");
+    const session = await sessionResponse.json();
+    assert.ok(typeof session.id === "string" && session.id.length > 0, "session id");
+    const messageResponse = await fetch(
+      `${ready.api_url}/api/v1/sessions/${session.id}/messages`,
+      {
+        method: "POST",
+        headers: apiHeaders,
+        body: JSON.stringify({ text: "hello headless" }),
+      },
+    );
+    assert.equal(messageResponse.status, 200, "agent message status");
+    const sent = await messageResponse.json();
+    assert.equal(sent.agent_turn?.text, "echo: hello headless", "agent reply");
+    const historyResponse = await fetch(
+      `${ready.api_url}/api/v1/sessions/${session.id}/history`,
+      { headers: apiHeaders },
+    );
+    assert.equal(historyResponse.status, 200, "session history status");
+    const history = await historyResponse.json();
+    assert.ok(Array.isArray(history.turns) && history.turns.length >= 2, "session history turns");
+
     console.log(
       `smoke ok: api=${ready.api_url} ui=${ready.url} ` +
         `capabilities=${capabilities.capabilities.length} data_dir=${ready.data_dir}`,
