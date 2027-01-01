@@ -1,4 +1,4 @@
-# Hellen desk 0.4.74 — User E2E / UX checklist
+# Hellen desk 0.4.75 — User E2E / UX checklist
 
 Это **user E2E/UX** чеклист (ручной прогон AppImage/UI).
 Технические runtime/API/shell/PTY/HNSW проверки вынесены в
@@ -108,7 +108,7 @@ export HELLEN_IMAGE_URL="http://127.0.0.1:8081/v1/image"
 
 - [ ] `scripts/package-sidecar.sh --build` собирает `runtime-dist/hellen-runtime`.
 - [ ] `npm run smoke` проходит на собранном sidecar.
-- [ ] `npm run dist` собирает AppImage `dist/Hellen-0.4.74.AppImage`
+- [ ] `npm run dist` собирает AppImage `dist/Hellen-0.4.75.AppImage`
       (при read-only HOME: `ELECTRON_BUILDER_CACHE=$PWD/.electron-builder-cache
       ELECTRON_CACHE=$PWD/.electron-cache npm run dist`).
 - [ ] Sidecar внутри `dist/linux-unpacked/resources/runtime/hellen-runtime`
