@@ -190,3 +190,13 @@ export HELLEN_IMAGE_URL="http://127.0.0.1:8081/v1/image"
 - Нет dynamic PTY resize/termios API (есть только initial rows/cols/raw).
 - MCP HTTP/2 не реализован; desktop macOS/Windows providers отсутствуют.
 - final manual E2E ещё не проведён пользователем; real sentence_transformers weights/package smoke opt-in.
+
+
+## 19. PTY control API (0.4.66)
+
+- [ ] PTY job через helper (`pty_backend=helper`): `shell.job_resize`/HTTP `/resize` меняет `stty size` (например 24x80 → 40x120).
+- [ ] `shell.job_termios`/HTTP `/termios` с `raw=true`/`echo=false` меняет `stty -a` (`-icanon`, `-echo`); `raw=false` возвращает sane-режим.
+- [ ] HTTP resize/termios требуют `sessions.write`, owner/participant isolation, отдают safe payload без stdout/stderr/data.
+- [ ] script fallback PTY: resize/termios возвращают 409 `shell_job_pty_control_unavailable` (dynamic control недоступен).
+- [ ] raw PTY + EOF: stdin pump останавливается, но процесс может требовать timeout/kill; canonical PTY EOF работает через VEOF.
+- [ ] `pty_backend` виден в job payload/capabilities; helper и landlock helper присутствуют в packaged sidecar.
