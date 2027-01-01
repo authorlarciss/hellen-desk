@@ -625,3 +625,11 @@ compaction/dyn summaries, shell jobs, approvals и model settings.
 - sha256: `8f7d1c27367d1bc0864e1b92123d382a058c98383a6569ed4026be248085ebbc`
 - sidecar sha256: `5f3d64a0ecc5b817f414104d26386e86fb15a8c2e7792912930b6a1040d33a5e`
 - HTTP PTY resize/termios; capabilities=41.
+
+
+## 0.4.67
+
+- AppImage: `dist/Hellen-0.4.67.AppImage`
+- sha256: `32a8a9a2b6a7d2acd7bdd191e55aba64f6b01c53d132c3c8927ed1528c2ac3d9`
+- sidecar sha256: `e3e61920b34720cfc80e2bcc6f5a69c9bc0f086884774e45be97ef5d642983fa`
+- MCP HTTP/2 optional transport; capabilities=41.
