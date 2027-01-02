@@ -189,7 +189,11 @@ def main() -> int:
         notes = []
         for e in items:
             kind = str(e.get("kind", ""))
-            if kind == "hellen.notes.template" or kind == "hellen.notes.link":
+            if kind in {
+                "hellen.notes.template",
+                "hellen.notes.link",
+                "hellen.notes.template_application",
+            }:
                 continue
             if kind == "hellen.notes.note" or kind.startswith("hellen.notes."):
                 notes.append(e)
